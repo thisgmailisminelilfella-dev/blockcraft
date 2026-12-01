@@ -1,0 +1,83 @@
+export const CHUNK_SIZE = 16;
+export const WORLD_HEIGHT = 96;
+export const SEA_LEVEL = 32;
+export const RENDER_DISTANCE = 7;
+
+export const BLOCK = {
+  AIR: 0,
+  GRASS: 1,
+  DIRT: 2,
+  STONE: 3,
+  SAND: 4,
+  LOG: 5,
+  LEAVES: 6,
+  WATER: 7,
+  SNOW: 8,
+  PLANKS: 9,
+  COBBLE: 10,
+  GRAVEL: 11,
+  BRICK: 12,
+  BEDROCK: 13,
+};
+
+export const TILE = {
+  GRASS_TOP: 0,
+  GRASS_SIDE: 1,
+  DIRT: 2,
+  STONE: 3,
+  SAND: 4,
+  LOG_SIDE: 5,
+  LOG_TOP: 6,
+  LEAVES: 7,
+  WATER: 8,
+  SNOW: 9,
+  PLANKS: 10,
+  COBBLE: 11,
+  GRAVEL: 12,
+  BRICK: 13,
+  BEDROCK: 14,
+  SNOW_SIDE: 15,
+};
+
+// Face order: +X, -X, +Y, -Y, +Z, -Z.
+export const BLOCK_TILES = [];
+BLOCK_TILES[BLOCK.GRASS] = [
+  TILE.GRASS_SIDE,
+  TILE.GRASS_SIDE,
+  TILE.GRASS_TOP,
+  TILE.DIRT,
+  TILE.GRASS_SIDE,
+  TILE.GRASS_SIDE,
+];
+BLOCK_TILES[BLOCK.DIRT] = Array(6).fill(TILE.DIRT);
+BLOCK_TILES[BLOCK.STONE] = Array(6).fill(TILE.STONE);
+BLOCK_TILES[BLOCK.SAND] = Array(6).fill(TILE.SAND);
+BLOCK_TILES[BLOCK.LOG] = [
+  TILE.LOG_SIDE,
+  TILE.LOG_SIDE,
+  TILE.LOG_TOP,
+  TILE.LOG_TOP,
+  TILE.LOG_SIDE,
+  TILE.LOG_SIDE,
+];
+BLOCK_TILES[BLOCK.LEAVES] = Array(6).fill(TILE.LEAVES);
+BLOCK_TILES[BLOCK.WATER] = Array(6).fill(TILE.WATER);
+BLOCK_TILES[BLOCK.SNOW] = [
+  TILE.SNOW_SIDE,
+  TILE.SNOW_SIDE,
+  TILE.SNOW,
+  TILE.DIRT,
+  TILE.SNOW_SIDE,
+  TILE.SNOW_SIDE,
+];
+BLOCK_TILES[BLOCK.PLANKS] = Array(6).fill(TILE.PLANKS);
+BLOCK_TILES[BLOCK.COBBLE] = Array(6).fill(TILE.COBBLE);
+BLOCK_TILES[BLOCK.GRAVEL] = Array(6).fill(TILE.GRAVEL);
+BLOCK_TILES[BLOCK.BRICK] = Array(6).fill(TILE.BRICK);
+BLOCK_TILES[BLOCK.BEDROCK] = Array(6).fill(TILE.BEDROCK);
+
+export const SOLID = new Uint8Array(32).fill(1);
+SOLID[BLOCK.AIR] = 0;
+SOLID[BLOCK.WATER] = 0;
+
+export const isSolid = (id) => SOLID[id] === 1;
